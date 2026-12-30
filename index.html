@@ -408,7 +408,7 @@ const snap=()=>JSON.stringify(S);
 function save(){try{localStorage.setItem(KEY,snap())}catch(e){}}
 let still=false;const quiet=fn=>{still=true;edit(fn);still=false};
 /* セーブデータ：全部の年度を1つのファイルに。読み込みは今のデータと入れかえる(前のデータは narabing-yobi に1つだけ残す) */
-async function saveOut(b){const say=t=>b.lastChild.data=t,d=today(),name=`並びing_${nendo(S.top)}_${d.slice(5,7)}-${d.slice(8)}.txt`,f=new File([JSON.stringify({app:'narabing',S})],name,{type:'text/plain'});
+async function saveOut(b){const say=t=>b.lastChild.data=t;if(self!==top)return say('ここでは使えません');const d=today(),name=`並びing_${nendo(S.top)}_${d.slice(5,7)}-${d.slice(8)}.txt`,f=new File([JSON.stringify({app:'narabing',S})],name,{type:'text/plain'});
   try{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return say('書き出しました')}}catch(e){if(e.name==='AbortError')return}
   const a=el('a');a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);say('書き出しました')}
 let inbox=null;
