@@ -2,7 +2,7 @@
   "name": "並びing",
   "short_name": "並びing",
   "lang": "ja",
-  "id": "./",
+  "id": "/narabing/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

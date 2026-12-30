@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script>
+// LINEの中で開かれたら、SafariやChromeで開き直す。開き直せなかった時だけ、開き方の案内を出す（LINE以外では何もしない）
+if(/\bLine\//i.test(navigator.userAgent)){
+  const P='openExternalBrowser=1', q=location.search, A=/Android/i.test(navigator.userAgent), W=location.origin+(A?location.pathname:location.pathname.replace(/[^/]*$/,'')), U=W+(q?q+'&':'?')+P+location.hash, B=A?'Chrome':'Safari', C=W+location.hash;
+  const guide=()=>{ if(document.getElementById('lineG'))return; const d=document.createElement('div'); d.id='lineG'; d.lang='ja'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','開き方の案内');
+    d.innerHTML='<style>#lineG{position:fixed;inset:0;z-index:99;overflow:auto;display:grid;place-items:center;padding:20px;background:#fff;color:#111;font:16px/1.8 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}#lineG>div{width:min(420px,100%)}#lineG section+section{margin-top:12px}#lineG .u{margin:10px 0;padding:9px 12px;border-radius:8px;background:#e8f6fc;font-size:14px;line-height:1.6;word-break:break-all;-webkit-user-select:all;user-select:all}#lineG .c{width:100%;padding:11px;border:1px solid #a3b3bb;border-radius:999px;background:#fff;color:#111;font:inherit;font-size:15px;font-weight:700}#lineG h1{margin:0 0 6px;font-size:21px;line-height:1.5;text-align:center}#lineG p{margin:0 0 14px;text-align:center}#lineG a{display:block;margin:18px 0;padding:13px;border:1px solid #12a9dc;border-radius:999px;background:linear-gradient(#66d5f8,#2bbaee);color:#111;font-weight:700;text-align:center;text-decoration:none}#lineG section{padding:14px 18px;border:1px solid #a3b3bb;border-radius:12px}#lineG ol{margin:4px 0 0;padding-left:1.5em}#lineG .k{display:block;margin:18px auto 0;padding:10px 16px;border:0;background:none;color:#5d6a71;font:inherit;font-size:14px;text-decoration:underline}</style>'
+      +'<div><h1>'+B+'で開いてください</h1><p>今は、LINEの中で開いています。<br>このままだと、アイコンを置けません。</p><a href="'+U.replace(/&/g,'&amp;').replace(/"/g,'%22')+'">'+B+'で開く</a><section><b>上のボタンで開けない時</b><ol><li>画面の'+(A?'右上か右下':'右下か右上')+'の「︙」を押す</li><li>「'+(A?'デフォルトのブラウザで開く':'ブラウザで開く')+'」を押す</li></ol></section><section><b>それでもダメな時</b><ol><li>下のアドレスをコピーする</li><li>'+B+'に貼り付けて開く</li></ol><div class="u"></div><button type="button" class="c">アドレスをコピー</button></section><button type="button" class="k">このまま見る</button></div>';
+    const u=d.querySelector('.u'), c=d.querySelector('.c'); u.textContent=C; d.querySelector('.k').onclick=()=>d.remove(); document.body.append(d);
+    // コピー：新しいやり方 → 古いやり方 → どちらもダメなら、文字を選んだ状態にして、長押しでコピーしてもらう
+    const pick=()=>{ const r=document.createRange(), s=getSelection(); r.selectNodeContents(u); s.removeAllRanges(); s.addRange(r); }, done=ok=>{ c.textContent=ok?'コピーしました':'上のアドレスを長押しして、コピーしてください'; };
+    c.onclick=async()=>{ try{ await navigator.clipboard.writeText(C); done(true); }catch(e){ pick(); let ok=false; try{ ok=document.execCommand('copy'); }catch(_){} done(ok); } }; };
+  document.readyState==='loading'?addEventListener('DOMContentLoaded',guide):guide();
+  if(!q.includes(P)) location.replace(U);   // しっぽが無い時だけ。付いているのにLINEの中なら、くり返さずに案内だけ出す
+}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>並びingをアプリにする</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#0f1214">
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#0f1214;color:#f2f2f2;font-family:system-ui,sans-serif;line-height:1.7}
+  main{max-width:480px;margin:0 auto;padding:28px 20px 40px;text-align:center}
+  img{width:96px;height:96px;border:1px solid #5d676e;border-radius:20px}h1{font-size:21px;margin:12px 0 18px}
+  button{width:100%;height:56px;border:1px solid #12a9dc;border-radius:999px;background:linear-gradient(#66d5f8,#2bbaee);font:700 18px system-ui,sans-serif;color:#111}
+  button:disabled{background:#1b242a;border-color:#5d676e;color:#aab2b7}
+  #msg{min-height:3.4em;margin:14px 0 18px;font-size:15px}
+  ul{list-style:none;margin:0;padding:6px 14px;border:1px solid #a3b3bb;border-radius:12px;text-align:left;font-size:14.5px}
+  li{display:flex;justify-content:space-between;gap:12px;padding:7px 0}li+li{border-top:1px solid #2c363c}li b{white-space:nowrap}
+  .ok{color:#66d5f8}.ng{color:#ff8a70}#ver{font-size:12px;color:#aab2b7;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-192.png" alt=""><h1>並びingをアプリにする</h1>
+  <button id="go" disabled>準備中…</button>
+  <p id="msg">このまま30秒ほど待ってください。</p>
+  <ul><li>① 名札<b id="c1">確認中</b></li><li>② アイコンの絵<b id="c2">確認中</b></li><li>③ 並びingを新しい版にする<b id="c3">確認中</b></li><li>④ 圏外で使う準備<b id="c4">確認中</b></li><li>⑤ スマホからのOK<b id="c5">待っています</b></li></ul>
+  <p id="ver"></p>
+</main>
+<script>
+const $=i=>document.getElementById(i), set=(i,ok,t)=>{ $(i).textContent=t; $(i).className=ok?'ok':'ng'; };
+let ask=null, sec=0, done=false;
+const app=()=>matchMedia('(display-mode: standalone)').matches;
+// スマホが「アプリにしてよい」と返事をくれたら、ボタンを押せるようにする
+addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); ask=e; set('c5',1,'OK'); $('go').disabled=false; $('go').textContent='アプリにする'; $('msg').textContent='上のボタンを押してください。'; });
+addEventListener('appinstalled',()=>{ done=true; $('go').disabled=true; $('go').textContent='できました'; $('msg').textContent='ホーム画面の「3人の顔」のアイコンから開いてください。出てくるまで、少し時間がかかることがあります。'; });
+$('go').onclick=async()=>{ if(!ask)return; const a=ask; ask=null; $('go').disabled=true; a.prompt(); const r=await a.userChoice; if(!done)$('msg').textContent=r.outcome==='accepted'?'スマホが作業中です。しばらく待ってください。':'取り消されました。もう一度やる時は、このページを読み込み直してください。'; };
+(async()=>{ try{ const r=await fetch('manifest.json',{cache:'no-cache'}), j=await r.json(); const n=r.ok&&j.id==='/narabing/'; set('c1',n,n?'OK（新しい）':'まだ前の版'); }catch(e){ set('c1',0,'読めない'); } })();
+Promise.all([192,512].map(n=>new Promise((y,x)=>{ const i=new Image(); i.onload=()=>i.naturalWidth===n?y():x(); i.onerror=x; i.src=`icon-${n}.png`; }))).then(()=>set('c2',1,'OK'),()=>set('c2',0,'読めない'));
+// 並びingの新しい版を取ってきて、スマホが覚えている前の版と入れかえる
+(async()=>{ try{ const page=new URL('./',location.href).href, r=await fetch(page,{cache:'reload'}), t=await r.text();
+  if(!r.ok||!t.includes('rel="manifest"')||!t.trimEnd().endsWith('<!--並びingここまで-->'))throw 0;
+  const box=await caches.open('narabing-v1'), old=await box.match(page), was=old?(await old.text()).includes('rel="manifest"'):null;
+  await box.put(page,new Response(t,{headers:{'Content-Type':'text/html; charset=utf-8'}})); set('c3',1,was===false?'OK（入れかえた）':'OK'); }catch(e){ set('c3',0,'できない'); } })();
+(async()=>{ try{ await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}); await navigator.serviceWorker.ready; set('c4',1,'OK'); }catch(e){ set('c4',0,'できない'); } })();
+setInterval(()=>{ sec++; if(sec===45&&!ask&&!done&&$('go').disabled){ set('c5',0,'返事なし'); $('go').textContent='まだ押せません'; $('msg').textContent='画面のどこかを1回さわってから、「︙」→「ホーム画面に追加」→「インストール」を試してください。'; } },1000);
+$('ver').textContent='Chrome '+((navigator.userAgent.match(/Chrome\/(\d+)/)||[])[1]||'以外')+'／'+(app()?'アプリで開いている':'ブラウザで開いている');
+</script>
+</body>
+</html>
