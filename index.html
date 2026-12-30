@@ -916,7 +916,7 @@ document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>b.dataset.p==='ad
 addEventListener('resize',()=>{fit();if(tab==='stage'&&!drag)drawStage()});
 const ro=new ResizeObserver(()=>{if(tab==='stage'&&!drag)drawStage()});ro.observe($('stage'));
 sweep();rename();draw();
-if(/^https?:$/.test(location.protocol)&&/github\.io$|^localhost$/.test(location.hostname)){navigator.serviceWorker?.register('sw.js',{updateViaCache:'none'}).catch(()=>{});navigator.storage?.persist?.().catch(()=>{})}
+if(/^https?:$/.test(location.protocol)&&/github\.io$|^localhost$/.test(location.hostname)){navigator.serviceWorker?.register('sw.js',{updateViaCache:'none'}).catch(()=>{});if(!/Firefox\//.test(navigator.userAgent))navigator.storage?.persist?.().catch(()=>{}) /* Firefoxだけは、こわい質問の画面が出るので頼まない */}
 }
 </script>
 </body>
