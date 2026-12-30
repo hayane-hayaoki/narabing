@@ -154,6 +154,10 @@ button svg{width:26px;height:26px;flex:none;overflow:visible}
 /* 名簿 */
 #rosterP{flex:1;overflow:auto;padding:8px 12px 24px;min-height:0}.nar #rosterP{padding:6px 7px 20px}
 #rosterP{position:relative}
+#note{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#note[hidden]{display:none}#note button{min-height:36px;border-radius:99px;font-size:13px;padding:0 12px 0 7px}#note button svg{width:22px;height:22px}.kempty{padding:26px 6px;font-size:15px}
+.nar .ropt{flex-wrap:wrap}.ro #panel.bulk{width:min(860px,calc(100% - 12px));top:6px;transform:translateX(-50%);max-height:calc(100% - 12px)}.bulk textarea{width:100%;box-sizing:border-box;margin:8px 0;padding:8px 10px;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px}.bulk .box{margin-bottom:9px}.bulk .box>.lab{display:block;margin-top:6px;white-space:normal}.kst{color:var(--n1);font-weight:700;margin:4px 0 8px;white-space:normal}.kst[hidden]{display:none}.kbad{font-size:14px;line-height:1.6}.kbad b{color:var(--n1)}
+.kki{display:flex;align-items:center;gap:8px;margin:10px 0 5px}.kki button{width:40px;padding:0;min-height:36px;font-size:18px}.kki b{font-size:16px;min-width:112px;text-align:center}.krow{display:flex;gap:5px;margin-bottom:5px;align-items:center}.krow input{flex:1 1 0;min-width:0;height:42px;padding:0 8px;font-size:16px}.krow .seg button{min-width:42px;padding:0;min-height:42px;font-weight:700}.krow .seg button.on{background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,0) 62%),var(--c);color:#111;border-color:var(--c)}.kcut{padding:0 7px;font-size:12px;min-height:42px;flex:none}.kx{width:36px;padding:0;min-height:42px;flex:none;border:0;background:none;color:var(--sub);font-size:19px}.kend{margin-top:10px}
+.nar .krow{flex-wrap:wrap;padding-bottom:7px;border-bottom:1px solid var(--thin)}.nar .krow input{flex:1 1 calc(50% - 3px)}.small .ropt{flex:1 1 100%}.nar .krow .seg{flex:1}.nar .krow .seg button{flex:1}
 #sort{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:2px 0 6px}#rk button{flex-direction:column;gap:0;font-size:12px;line-height:1.2;min-width:64px;min-height:56px;padding:3px 6px}#rk svg{width:30px;height:30px}
 .ropt{display:flex;gap:8px;align-items:center;flex:1}.ropt button{border-radius:99px;padding:0 13px 0 9px}#kiord b{font-size:19px}#kiord svg{width:22px;height:22px}#total{font-size:18px;margin-left:auto}
 .sw i{width:38px;height:22px;border-radius:99px;background:var(--line);position:relative;flex:none}.sw i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}.sw.on{background:linear-gradient(var(--b1),var(--b2));color:inherit;border-color:#35b3e6}.sw.on i{background:#35b3e6}.sw.on i::after{left:19px}
@@ -271,6 +275,7 @@ const ICON={
  addp:face(13,17,10,Y)+`<circle cx="25" cy="8" r="6.500" fill="${G2}"/>`+ln('M25 5v6M22 8h6','#1c3a00',2),
  gapl:`<circle cx="8" cy="16" r="6.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-dasharray="3 2.500"/>`+face(23,16,7.500,K),
  gapr:`<circle cx="24" cy="16" r="6.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-dasharray="3 2.500"/>`+face(9,16,7.500,K),
+ many:face(8,10,6.5,K)+face(22,9,6.5,U)+face(12,23,7,Y)+`<circle cx="25" cy="24" r="6.500" fill="#37c05a"/>`+ln('M25 20.800v6.400M21.800 24h6.400','#fff',2.200),
  up:ln('M16 20V5M10 11l6-6 6 6',U,3.200)+ln('M5 19v7h22v-7','currentColor',2.600),down:ln('M16 5v15M10 14l6 6 6-6',R,3.200)+ln('M5 19v7h22v-7','currentColor',2.600),
  out:face(16,22,8.500,Y,0)+ln('M16 11V3M12 6.500l4-4 4 4',R),
  cal:'<rect x="4" y="6" width="24" height="22" rx="5" fill="#fff" stroke="#6b757b" stroke-width="1.500"/><path d="M4 13v-2a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v2Z" fill="#ff4d5a"/>'+ln('M10.500 3v6M21.500 3v6','#6b757b',2.400)+[[10,17.500],[16,17.500],[22,17.500],[10,23],[16,23]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="1.700" fill="${i===4?U:'#8b949a'}"/>`).join(''),
@@ -428,7 +433,7 @@ const maxY=()=>Math.max(S.top,...Object.keys(S.arch).map(Number)),years=()=>[...
 function toYear(t,fill){S.arch[S.top]=S.layouts;S.curs[S.top]=S.cur;S.top=t;S.layouts=S.arch[t]||fill();delete S.arch[t];S.cur=Math.min(S.curs[t]||0,S.layouts.length-1);sel=null}
 const goYear=t=>{if(t===S.top)return;toYear(t);past=[];future=[];fresh1=true;save();draw()};
 /* 新年度：前の年度の曲と並びは、まるごと残す。新しい年度は、曲1つから始める */
-const newYear=()=>edit(()=>toYear(maxY()+1,()=>{const l=newLayout('');l.no=1;arrange(l);return[l]}));
+const newYear=()=>edit(()=>toYear(maxY()+1,()=>{const l=newLayout('');l.no=1;l.auto=true;arrange(l);return[l]}));
 const gone=m=>m.ki<S.top||m.ki>S.top+2, yr=k=>k<S.top?'卒業生':k>S.top+2?k+1974+'年度入学':S.top+3-k+'年', kiName=k=>`${k}期（${yr(k)}）`;
 const hasRole=(l,id)=>Object.values(l.role||{}).includes(id);
 /* その曲で歌う人。sing: 空=混声, f=女声だけ, m=男声だけ */
@@ -541,7 +546,7 @@ function arrange(l){
   if(v<28){if(!fresh)try{localStorage.setItem('narabing-mae',JSON.stringify(S))}catch(e){}
     remake()}
   if(v<29){if(S.snap===false)L().free=true;delete S.snap;if(S.demo&&S.members.some(m=>m.ki===S.top-1)&&!Object.keys(S.arch).length)lastYear()}
-  S.v=35;
+  S.v=36;
 }
 
 /* ---------- 画面の大きさと向き ---------- */
@@ -693,8 +698,61 @@ function placeBub(G){const b=$('bub');if(b.hidden||!sel)return;const l=L(),fx=se
 function thumb(l){const a=Object.entries(l.at),X=Math.max(8,...a.map(z=>Math.abs(z[1][1]))),R=Math.max(3,...a.map(z=>z[1][0])),F=fanOf(l);return `<svg viewBox="0 0 160 58" aria-hidden="true">${a.map(([id,z])=>{const m=mem(id);if(!m)return'';const o=Math.max(0,Math.abs(z[1])-F.C)*(F.on?.5:0);return `<circle cx="${(80+z[1]/X*74).toFixed(1)}" cy="${(50-z[0]/R*40+o*3).toFixed(1)}" r="${Math.min(4.6,70/X).toFixed(1)}" fill="${svgCol(partOf(m,l.split,l))}"/>`}).join('')}</svg>`}
 
 /* ---------- 横に出る設定 ---------- */
+/* ---------- 見本を片づけて、本番を始める ---------- */
+const sampleOn=()=>S.demo||!S.members.length&&S.layouts.length>1;
+function startReal(){edit(()=>{if(S.top!==maxY())toYear(maxY());const t=S.top,old=S.layouts;S.members=[];if(S.demo)S.arch={};S.curs={};
+  for(const l of old){l.at={};l.alt={};l.role={};l.ov={};l.rest={};l.out=[];l.auto=true;if(l.date)l.date=(+l.date.slice(0,4)-1)+l.date.slice(4)}
+  const pre=S.arch[t-1]||[];old.forEach((l,i)=>l.no=Math.min(999,pre.length+i+1));S.arch[t-1]=[...pre,...old];
+  const n=newLayout('');n.no=1;n.auto=true;S.layouts=[n];S.cur=0;S.demo=false;S.old=false})}
+/* まだ手で直していない曲だけ、全部の年度で並べ直す */
+function autoAll(){const T=S.top;for(const[t,a]of[[T,S.layouts],...Object.entries(S.arch).map(([k,v])=>[+k,v])]){S.top=t;for(const l of a)if(l.auto)byYear(l)}S.top=T}
+/* ---------- まとめて入力 ---------- */
+const DK='narabing-kaki',PW=[['S2','M','メゾソプラノ|メゾ|mezzo|ms'],['S1','','ソプラノ|ソプ|soprano|sop|s'],['A1','','アルト|alto|alt|a'],['T1','','テノール|テナー|tenor|ten|t'],['B1','Br','バリトン|baritone|bari|bar|br'],['B2','','バス|ベース|bass|bas|b']];
+let BK=null;const kakiNew=(ki,p,q)=>({sei:'',mei:'',ys:'',ym:'',memo:'',ki,p:p||'',q:q||''}),named=z=>z.sei||z.mei;
+const kakiSave=()=>{try{localStorage.setItem(DK,JSON.stringify(BK))}catch(e){}};
+function kakiOpen(){if(!BK){try{BK=JSON.parse(localStorage.getItem(DK))}catch(e){}if(!BK||!Array.isArray(BK.rows))BK={ki:S.members.length?S.top+2:42,rows:[]}}if(!BK.rows.length)BK.rows.push(kakiNew(BK.ki));BK.bad=BK.bad||[]}
+/* メモの1行を読む。期や声部だけの行は、次の人たちへの見出しになる */
+function readMemo(text,ki){let p='',q='';const rows=[],bad=[];
+  const cut=t=>{let f=null;for(const[P,Q,w]of PW){const re=new RegExp('(^|[^a-zァ-ヶー])('+w+')\\s*([12上下↑↓](?!\\s*[人名]))?(パート)?(?![a-zァ-ヶー])','i'),m=t.match(re);if(m&&(!f||m.index<f.i))f={i:m.index+m[1].length,n:m[0].length-m[1].length,p:m[3]&&!Q?P[0]+(/[1上↑]/.test(m[3])?1:2):P,q:Q}}if(!f)return null;return{p:f.p,q:f.q,t:t.slice(0,f.i)+' '+t.slice(f.i+f.n)}};
+  for(const raw of text.normalize('NFKC').split(/\r?\n/)){let t=raw.replace(/^[\s・\-*●○■□◆◇★☆▼▽]+/,'').replace(/^\d{1,3}\s*[.)、:]\s*/,'').trim();if(!t)continue;let k=0,m=t.match(/(\d{1,3})\s*期生?/);
+    if(m){k=+m[1];t=t.replace(m[0],' ')}else if(m=t.match(/([123])\s*年生?/)){k=S.top+3-m[1];t=t.replace(m[0],' ')}
+    const c=cut(t);if(c)t=c.t;const memo=[];let yo=[];
+    t=t.replace(/[(\[【〔](.*?)[)\]】〕]/g,(_,x)=>{x=x.trim();if(/^[ぁ-んァ-ヶー\s・]+$/.test(x))yo=x.split(/[\s・]+/).filter(Boolean);else if(x&&!/^\d+\s*[人名]$/.test(x))memo.push(x);return' '}).replace(/\d+\s*[人名](?=\s|$)/g,' ');
+    let w=t.split(/[\s,、/:;|・]+/).filter(x=>x&&!/^[-–—~=_<>「」【】\[\]()]+$/.test(x));
+    if(!w.length){if(k)ki=k;if(c){p=c.p;q=c.q}else if(k){p='';q=''}if(!k&&!c)bad.push(raw.trim());continue}
+    if(w.some(x=>/\d/.test(x))||w[0].length>12){bad.push(raw.trim());continue}
+    const kana=x=>/^[ぁ-んァ-ヶー]+$/.test(x),z=kakiNew(k||ki,c?c.p:p,c?c.q:q);let one='';
+    if(!yo.length&&w.length>=4&&kana(w[2])&&kana(w[3]))yo=w.splice(2,2);
+    else if(!yo.length&&w.length===3&&kana(w[2])){if(kana(w[1])&&w[0].length>2&&!kana(w[0]))yo=w.splice(1,2);else yo=w.splice(2,1)}
+    else if(!yo.length&&w.length===2&&kana(w[1])&&!kana(w[0])&&w[0].length>2&&w[1].length>3)yo=w.splice(1,1);
+    if(w.length===1&&w[0].length>1)one=w[0];z.sei=w[0];z.mei=w[1]||'';if(w.length>2)memo.push(...w.slice(2));
+    if(one){z.cut=Math.min(2,one.length-1);z.one=one;z.sei=one.slice(0,z.cut);z.mei=one.slice(z.cut)}
+    [z.ys,z.ym]=[yo[0]||'',yo[1]||''].map(x=>x.replace(/[ァ-ヶ]/g,x=>String.fromCharCode(x.charCodeAt(0)-96)));z.memo=memo.join(' ');rows.push(z)}
+  return{rows,bad,ki}}
+const twin=z=>S.members.some(m=>m.ki===z.ki&&m.sei===z.sei&&m.mei===z.mei);
+function kakiAdd(){const go=BK.rows.filter(z=>named(z)&&z.p&&!twin(z));if(!go.length)return;
+  edit(()=>{for(const z of go)S.members.push({id:uid(),sei:z.sei,mei:z.mei,ys:z.ys,ym:z.ym,nick:'',call:'auto',name:'？',ki:z.ki,v:z.p[0],p:z.p,q:z.q,jh:'',memo:z.memo});rename();if(go.some(z=>z.ki<S.top))S.old=true;autoAll();BK={ki:BK.ki,rows:BK.rows.filter(z=>named(z)&&!go.includes(z)),bad:[],done:go.length};kakiSave();if(!BK.rows.length){panel=null;$('rosterP').scrollTop=0}})}
+function drawKaki(P){kakiOpen();const h=el('div','sth'),t=el('h3','','まとめて入力'),add=btn('ok','',()=>kakiAdd(),'on'),li=el('div','klist'),st=el('div','lab kst');h.append(t,add);P.append(h);
+  const tell=()=>{const a=BK.rows.filter(named),n=a.filter(z=>z.p&&!twin(z)).length,no=a.filter(z=>!z.p).length,tw=a.filter(twin).length;add.lastChild.data=n+'人を名簿に入れる';add.disabled=!n||no>0;st.textContent=[no&&`声部がまだの人が${no}人います（右のS・A・T・Bを押してください）`,tw&&`もう名簿にいる人が${tw}人います（入れません）`].filter(Boolean).join('　');st.hidden=!st.textContent;kakiSave()};add.append('');
+  /* メモを貼る */
+  const bx=el('details','box'),ta=el('textarea'),go=btn('down','読み取る',()=>{const o=readMemo(ta.value,BK.ki);if(!o.rows.length&&!o.bad.length)return;BK.rows=[...BK.rows.filter(named),...o.rows];BK.bad=o.bad;BK.ki=o.ki;drawPanel()});bx.append(el('summary','','メモから貼り付ける'),ta,go,el('div','lab','1人1行です。「47期」「ソプラノ」だけの行があると、その下の人たちに付きます。よみは、名前の後ろか（ ）の中に'));
+  bx.open=!BK.rows.some(named);ta.rows=6;ta.placeholder='47期\nソプラノ\n山田 花子（やまだ はなこ）\n鈴木 桜\nテノール\n佐藤 太郎';ta.setAttribute('aria-label','メモを貼り付ける所');P.append(bx);
+  if(BK.bad.length){const q=el('div','box kbad');q.append(el('b','',`読めなかった行が${BK.bad.length}つあります。下の表に書き足してください`));for(const x of BK.bad)q.append(el('div','',x));P.append(q)}
+  P.append(st,li);
+  const FI=[['sei','名字'],['mei','名前'],['ys','みょうじ'],['ym','なまえ']],focus=(i,k)=>{const e=li.querySelector(`[data-i="${i}"][data-k="${k}"]`);if(e){e.focus();e.scrollIntoView({block:'nearest'})}};
+  const more=(i,k)=>{const z=BK.rows[i]||{};BK.rows.push(kakiNew(BK.rows[BK.rows.length-1]?.ki||BK.ki,z.p,z.q));list();focus(BK.rows.length-1,k||'sei')};
+  const list=()=>{li.replaceChildren();let last=null;BK.rows.forEach((z,i)=>{if(z.ki!==last){last=z.ki;const g=el('div','kki'),b=(t,d,l)=>{const q=btn('',t,()=>{for(let j=i;j<BK.rows.length&&BK.rows[j].ki===last;j++)BK.rows[j]._n=1;for(const x of BK.rows)if(x._n){x.ki=Math.max(1,x.ki+d);delete x._n}BK.ki=BK.rows[BK.rows.length-1].ki;list()});q.setAttribute('aria-label',l);return q};g.append(b('−',-1,'期を減らす'),el('b','',kiName(z.ki)),b('＋',1,'期を増やす'));li.append(g)}
+      const d=el('div','krow');for(const[k,ph]of FI){const e=el('input');e.value=z[k];e.placeholder=ph;e.dataset.i=i;e.dataset.k=k;e.maxLength=12;e.autocomplete='off';e.setAttribute('aria-label',ph);e.oninput=()=>{z[k]=e.value.trim();if(z.one){delete z.one;d.querySelector('.kcut')?.remove()}tell()};
+        e.onkeydown=v=>{if(v.key!=='Enter'||v.isComposing||v.keyCode===229)return;v.preventDefault();const n=FI.findIndex(x=>x[0]===k);if(n<3)focus(i,FI[n+1][0]);else if(i<BK.rows.length-1)focus(i+1,'sei');else if(named(z))more(i)};d.append(e)}
+      if(z.one){const c=btn('','切れ目',()=>{z.cut=z.cut%(z.one.length-1)+1;z.sei=z.one.slice(0,z.cut);z.mei=z.one.slice(z.cut);const a=d.querySelectorAll('input');a[0].value=z.sei;a[1].value=z.mei;tell()},'kcut');c.setAttribute('aria-label','名字と名前の切れ目を動かす');d.append(c)}
+      const g=el('span','seg');for(const v of P4){const n=z.p[0]===v,b=btn('',n?lab(z.p,8):v,()=>{if(n)z.p=v+(z.p[1]==='1'?2:1);else z.p=v+(v==='B'?2:1);z.q='';const y=P.scrollTop;list();P.scrollTop=y},n?'on':'');b.style.setProperty('--c',bgOf(n?z.p:v));b.setAttribute('aria-label',NAME[v]);g.append(b)}d.append(g);
+      const x=btn('','×',()=>{BK.rows.splice(i,1);if(!BK.rows.length)BK.rows.push(kakiNew(BK.ki));list()},'kx');x.setAttribute('aria-label','この行を消す');d.append(x);li.append(d)});
+    const e=el('div','f kend');e.append(btn('addp','もう1人',()=>more(BK.rows.length-1)),btn('year','次の期へ',()=>{const k=(BK.rows[BK.rows.length-1]?.ki||BK.ki)+1;BK.rows=BK.rows.filter(named);BK.ki=k;BK.rows.push(kakiNew(k));list();focus(BK.rows.length-1,'sei')}));li.append(e);tell()};
+  list()}
+function drawStart(P){const n=S.layouts.length,y=nendo(maxY()-1),h=el('div','box wipe'),row=el('div','f');h.append(el('h4','','見本を片づけて、本番を始めますか??'));for(const t of['架空の部員は、全員いなくなります',`見本の${S.top===maxY()?n:(S.arch[maxY()]||[]).length}曲は、${y}に移ります${S.demo&&S.arch[maxY()-1]?`（今入っている${y}の見本${S.arch[maxY()-1].length}曲と入れかわります）`:''}。部員を入れると、自動で並びます`,`${nendo(maxY())}は、空の曲1つから始まります`])h.append(el('div','f','・'+t));
+  row.append(btn('','やめる',()=>open('start'),'on'),btn('','片づけて始める',()=>{startReal();panel=null;open('bulk')}));h.append(row);P.append(h)}
 function drawPanel(){if(still&&(panel||edId))return;
-  const P=$('panel'),l=L(),y=P.scrollTop;P.hidden=$('veil').hidden=!panel;P.className=panel==='list'?'mega':panel==='dai'?'cen set':panel==='off'?'cen':'';P.replaceChildren();if(!panel)return;{const b=panel==='off'?$('crew'):document.querySelector(`[data-p="${panel}"]`),w=P.offsetWidth,W=$('body').clientWidth;P.style.left=Math.max(6,Math.min(W-w-6,rect(b).left-rect($('body')).left))+'px'}
+  const P=$('panel'),l=L(),y=P.scrollTop;P.hidden=$('veil').hidden=!panel;P.className=panel==='list'?'mega':panel==='dai'?'cen set':panel==='off'?'cen':panel==='bulk'?'cen set bulk':'';P.replaceChildren();if(!panel)return;if(panel==='bulk'){P.style.left='';drawKaki(P);if(fresh1){fresh1=false;P.scrollTop=0}else P.scrollTop=y;return}if(panel==='start'){P.style.left='';drawStart(P);return}{const b=panel==='off'?$('crew'):document.querySelector(`[data-p="${panel}"]`),w=P.offsetWidth,W=$('body').clientWidth;P.style.left=Math.max(6,Math.min(W-w-6,rect(b).left-rect($('body')).left))+'px'}
   const f=(t,...a)=>{const d=el('div','f'+(t&&a.length?' kv':''));if(t)d.append(el('span','lab',t));d.append(...a);P.append(d);return d};
   const sg=(v,a,fn)=>{const s=el('span','seg');for(const[x,t]of a){const b=el('button',x===v?'on':'',t);b.onclick=()=>fn(x);s.append(b)}return s};
   const num=(v,t,d,lo,hi,fn)=>{const s=el('span','st'),m=el('button','','−'),p=el('button','','＋');m.disabled=v<=lo;p.disabled=v>=hi;m.setAttribute('aria-label','減らす');p.setAttribute('aria-label','増やす');m.onclick=()=>edit(()=>fn(Math.max(lo,v-d)));p.onclick=()=>edit(()=>fn(Math.min(hi,v+d)));s.append(m,el('b','',t),p);return s};
@@ -779,7 +837,7 @@ function drawPanel(){if(still&&(panel||edId))return;
       const st=el('button','gear');st.innerHTML=svg('cog');st.setAttribute('aria-label',`${x.title||'名前なし'}の設定`);st.onclick=()=>{S.cur=i;sel=null;panel='dai';fresh1=true;save();draw()};
       row.append(b,st,h);g.append(row)});
     P.append(g);const full=N>=999,add=x=>{x.no=nextNo();return x},cut=x=>{const m=new Map(S.layouts.map(q=>[q.no,q]));let e=l.no+1;while(m.has(e))e++;if(e>999)return add(x);for(let i=e-1;i>l.no;i--)m.get(i).no=i+1;x.no=l.no+1;return x},
-      n=btn('addp','新曲',()=>edit(()=>{const x=add(newLayout(''));x.dai=JSON.parse(JSON.stringify(l.dai));x.split=l.split;x.sing=l.sing;x.ppk=l.ppk;x.n=l.n;x.event=l.event;x.date=l.date;arrange(x);S.layouts.push(x);S.cur=S.layouts.length-1;sel=null;panel='dai';fresh1=true})),
+      n=btn('addp','新曲',()=>edit(()=>{const x=add(newLayout(''));x.dai=JSON.parse(JSON.stringify(l.dai));x.split=l.split;x.sing=l.sing;x.ppk=l.ppk;x.n=l.n;x.event=l.event;x.date=l.date;x.auto=true;arrange(x);S.layouts.push(x);S.cur=S.layouts.length-1;sel=null;panel='dai';fresh1=true})),
       c=btn('copy','複製',()=>edit(()=>{const x=cut(JSON.parse(JSON.stringify(l)));x.id=uid();for(const m of S.members)if(m.off)pull(x,m.id);x.title=(l.title||'名前なし').replace(/［複製］$/,'')+'［複製］';S.layouts.splice(S.cur+1,0,x);S.cur++;sel=null;fresh1=true})),
       d=btn('trash','削除',()=>{if(!d._s){d._s=1;d.lastChild.data='本当に??';return}edit(()=>{S.layouts.splice(S.cur,1);S.cur=Math.max(0,S.cur-1);sel=null})});n.disabled=c.disabled=full;d.disabled=N<2;
     if(years().length>1){const ys=years(),i=ys.indexOf(S.top),y=el('div','yb'),a=btn('left','',()=>goYear(ys[i-1])),z=btn('right','',()=>goYear(ys[i+1]));a.disabled=!i;z.disabled=i>=ys.length-1;a.setAttribute('aria-label','前の年度');z.setAttribute('aria-label','次の年度');y.append(a,el('b','',nendo(S.top)),el('span','lab',N+'曲'),z);bar.append(y)}
@@ -850,7 +908,7 @@ function drop(e){
   hot=null;app.classList.remove('drg','off');$('panel').style.visibility=$('veil').style.visibility='';
   if(d.f){d.el.remove();if(cancel)return draw();return edit(()=>l.fx[d.f]=d.res)}
   d.t.remove();if(cancel)return draw();
-  sel=null;edit(()=>{l.at=d.res;l.out=l.out.filter(x=>x!==d.id);if(d.off)l.out.push(d.id);
+  sel=null;edit(()=>{delete l.auto;l.at=d.res;l.out=l.out.filter(x=>x!==d.id);if(d.off)l.out.push(d.id);
     if(d.role){const o=l.role[d.role];l.role[d.role]=d.id;if(o&&o!==d.id){if(singer(l,mem(o)))aside(l,o,d.role);else l.out.push(o)}}if(d.bench&&!wing(l).length)panel=null});
 }
 document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
@@ -870,8 +928,8 @@ function drawRoster(){
   bar.append(tabs);const opt=el('span','ropt'),kis=[...new Set(ms.map(m=>m.ki))].sort((a,b)=>S.desc?b-a:a-b);
   if(key!=='n'&&kis.length>1){const b=el('button');b.id='kiord';b.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true">${ln('M10 26V6M4.500 11.500 10 6l5.500 5.500M22 6v20M16.500 20.500 22 26l5.500-5.500',U,3.200)}</svg>`;const t=el('span');kis.forEach((k,i)=>{if(kis.length>4&&i>2&&i<kis.length-1){if(i===3)t.append('…');return}if(i&&!(kis.length>4&&i===kis.length-1))t.append('・');t.append(el(i?'span':'b','',k))});b.append(t,'期');b.setAttribute('aria-label','期の順を逆にする');b.onclick=()=>{S.desc=!S.desc;resalt();save();draw()};opt.append(b)}
   if(!past1){const b=el('button','sw'+(S.old?' on':''));b.innerHTML='<i></i>';b.append('卒業生');b.setAttribute('role','switch');b.setAttribute('aria-checked',!!S.old);b.onclick=()=>{S.old=!S.old;resalt();save();draw()};opt.append(b)}
-  const tot=el('b','',now+'人');tot.id='total';opt.append(tot);bar.append(opt);
-  $('note').hidden=!S.demo;const box=$('list'),jp=$('jump'),y=$('rosterP').scrollTop;box.replaceChildren();jp.replaceChildren();const ks=[key,...NEXT[key]];
+  const tot=el('b','',now+'人');tot.id='total';opt.append(tot);bar.append(opt);{const b=btn('many','まとめて入力',()=>open(S.demo?'start':'bulk'));b.id='bulkB';opt.insertBefore(b,tot)}
+  $('note').hidden=!sampleOn();{const n=$('note'),b=btn('trash','見本を片づける',()=>open('start'));n.replaceChildren(S.demo?'今入っているのは架空の名前です。':'見本の曲が残っています。',b)}const box=$('list'),jp=$('jump'),y=$('rosterP').scrollTop;box.replaceChildren();jp.replaceChildren();const ks=[key,...NEXT[key]];
   ms.sort((a,b)=>{for(const k of ks){const d=SORTS[k][1](a,b);if(d)return k==='ki'&&S.desc?-d:d}return 0});
   const gv=m=>key==='ki'?kiName(m.ki):key==='v'?NAME[m.v]:key==='q'?NAME[homeOf(m,6)]:key==='p'?lab(m.p,8):gyo(m),gs=new Map();for(const m of ms){const g=gv(m);if(!gs.has(g))gs.set(g,[]);gs.get(g).push(m)}
   for(const[g,a]of gs){const d=el('section','grp'),h=el('h3'),m0=a[0],c=key==='v'?m0.v:key==='q'?homeOf(m0,6):key==='p'?m0.p:null;if(c)h.style.setProperty('--c',bgOf(c));h.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true">${mug(16,16,14.5,'#fff',Math.floor(salt*([...g].reduce((a,c)=>a*31+c.charCodeAt(0),7)%997))%1440)}</svg>`;h.append(g,el('span','',cnt(a)+'人'));d.append(h);
@@ -881,6 +939,7 @@ function drawRoster(){
       const r=el('button','row'+(m.off?' off':'')+(edId===m.id?' on':''));r.innerHTML=mugOf(m,key==='v'?COL[m.v]:key==='q'?COL[homeOf(m,6)]:0);const nm=el('span','nm',m.sei+(m.mei?' '+m.mei:''));if(m.mei&&m.name!==m.sei)nm.append(el('small','call','「'+m.name+'」'));r.append(nm);if(key==='n')r.append(el('span','ki',m.ki+'期'));
       for(const[k,p]of[[4,m.v],[6,baseOf(m,6)],[8,baseOf(m,8)]]){if(key==='q'||key==='p'||k===4&&key==='ki')continue;const i=el('i','',k===4?p:lab(p,k));i.style.setProperty('--c',bgOf(p));r.append(i)}
       r.onclick=()=>{edId=edId===m.id?null:m.id;panel=null;draw()};d.append(r)}box.append(d)}
+  if(!ms.length)box.append(el('div','lab kempty',S.members.length?'この年度の部員は、まだいません':'名簿は空です。上の［まとめて入力］から入れてください'));
   $('rosterP').scrollTop=y;drawEd();
 }
 function drawEd(){if(still&&edId){const c=$('callas'),m=mem(edId);if(c&&m)c.textContent='「'+m.name+'」';return}
