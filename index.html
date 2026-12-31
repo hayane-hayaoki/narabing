@@ -176,10 +176,13 @@ button svg{width:26px;height:26px;flex:none;overflow:visible}
 #note{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#note[hidden]{display:none}#note button{min-height:36px;border-radius:99px;font-size:13px;padding:0 12px 0 7px}#note button svg{width:22px;height:22px}.kempty{padding:26px 6px;font-size:15px}
 .nar .ropt{flex-wrap:wrap}.ro #panel.bulk{width:min(860px,calc(100% - 12px));top:6px;transform:translateX(-50%);max-height:calc(100% - 12px)}.bulk textarea{width:100%;box-sizing:border-box;margin:8px 0;padding:8px 10px;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px}.bulk .box{margin-bottom:9px}.bulk .box>.lab{display:block;margin-top:6px;white-space:normal}.kst{color:var(--n1);font-weight:700;margin:4px 0 8px;white-space:normal}.kst[hidden]{display:none}.kbad{font-size:14px;line-height:1.6}.kbad b{color:var(--n1)}
 .kki{display:flex;align-items:center;gap:8px;margin:10px 0 5px}.kki button{width:40px;padding:0;min-height:36px;font-size:18px}.kki b{font-size:16px;min-width:112px;text-align:center}.krow{display:flex;gap:5px;margin-bottom:5px;align-items:center}.krow input{flex:1 1 0;min-width:0;height:42px;padding:0 8px;font-size:16px}.krow .seg button{min-width:42px;padding:0;min-height:42px;font-weight:700}.krow .seg button.on{background:var(--gloss),var(--c);color:#111;border-color:var(--c)}.kcut{padding:0 7px;font-size:12px;min-height:42px;flex:none}.kx{width:36px;padding:0;min-height:42px;flex:none;border:0;background:none;color:var(--sub);font-size:19px}.kend{margin-top:10px}
-.nar .krow{flex-wrap:wrap;padding-bottom:7px;border-bottom:1px solid var(--thin)}.nar .krow input{flex:1 1 calc(50% - 3px)}.small .ropt{flex:1 1 100%}.nar .krow .seg{flex:1}.nar .krow .seg button{flex:1}
+.nar .krow{flex-wrap:wrap;padding-bottom:7px;border-bottom:1px solid var(--thin)}.nar .krow input{flex:1 1 calc(50% - 3px)}.nar .krow .seg{flex:1}.nar .krow .seg button{flex:1}
 #sort{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:2px 0 6px}#rk button{flex-direction:column;gap:0;font-size:12px;line-height:1.2;min-width:64px;min-height:56px;padding:3px 6px}#rk svg{width:30px;height:30px}
 .ropt{display:flex;gap:8px;align-items:center;flex:1}.ropt button{border-radius:99px;padding:0 13px 0 9px}#kiord b{font-size:19px}#kiord svg{width:22px;height:22px}#total{font-size:18px;margin-left:auto}
 .sw i{width:38px;height:22px;border-radius:99px;background:var(--line);position:relative;flex:none}.sw i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}.sw.on{background:linear-gradient(var(--b1),var(--b2));color:inherit;border-color:#35b3e6}.sw.on i{background:#35b3e6}.sw.on i::after{left:19px}
+#sort>.ropt{flex:0 1 auto}#mf{position:relative;flex:1 1 270px;max-width:460px}#mf svg{position:absolute;left:11px;top:10px;width:22px;height:22px;pointer-events:none}#mq{width:100%;height:42px;padding:0 42px 0 40px;border-radius:99px;border-color:#35b3e6}#mx{position:absolute;right:3px;top:1px;width:40px;min-height:40px;padding:0;border:0;background:none;font-size:20px;color:var(--sub)}
+.nar #mf{flex:1 1 200px;max-width:none}.nar #sort>.ropt{flex:1 1 100%}.small #mf{flex-basis:240px}.small #mq{height:38px}.small #mf svg{top:8px}.small #mx{min-height:36px}
+.row.hit{height:auto;min-height:42px;padding:5px 8px}.hit .nm{white-space:normal}.hit .nm>small{display:block;font-weight:400;font-size:13px;line-height:1.4;color:var(--sub);overflow-wrap:anywhere}.hit .nm>small.call{display:inline}.row.hit.on .nm>small{color:#111}.hit mark{background:#ffd91a;color:#111;border-radius:4px;padding:0 1px}
 #jump{position:sticky;top:-8px;z-index:3;background:var(--bg);display:flex;gap:5px;padding:6px 0 8px;overflow-x:auto;scrollbar-width:none}#jump button{flex:1 0 auto;min-height:36px;border:0;border-radius:99px;padding:0 11px;color:#111;font-weight:700;font-size:14px;background:var(--gloss),var(--c)}#jump small{font-weight:400;font-size:12px}
 .sub{display:flex;align-items:center;gap:6px;padding:2px 12px;font-size:12px;color:var(--sub);background:var(--pan)}.sub i{width:11px;height:11px;border-radius:50%}.sub span{margin-left:auto}
 .small #rk button{min-height:42px;min-width:54px;font-size:11px}.small #rk svg{width:22px;height:22px}.small .ropt button{min-height:38px}.nar #rk{display:flex;width:100%}.nar #rk button{flex:1;min-width:0}
@@ -206,7 +209,7 @@ button svg{width:26px;height:26px;flex:none;overflow:visible}
 </nav>
 <div id="body">
   <main id="main"><div id="stage"><svg id="grid"></svg><div id="toks"></div><svg id="over"></svg><div id="bub" hidden></div></div></main>
-  <main id="rosterP" hidden><div id="sort"></div><div id="jump"></div><div id="note" class="lab">今入っているのは架空の名前です。</div><div id="list"></div></main>
+  <main id="rosterP" hidden><div id="sort"><div id="mf"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="none" stroke="#35b3e6" stroke-width="3.4"/><path d="M20 20l8 8" stroke="#35b3e6" stroke-width="4" stroke-linecap="round"/></svg><input id="mq" type="text" enterkeyhint="search" autocomplete="off" maxlength="40" placeholder="名前・メモでさがす" aria-label="名簿をさがす"><button id="mx" aria-label="さがす文字を消す" hidden>×</button></div></div><div id="jump"></div><div id="note" class="lab">今入っているのは架空の名前です。</div><div id="list"></div></main>
   <main id="teamP" hidden></main>
   <main id="memP" hidden></main>
   <div id="veil" hidden></div><aside id="panel" hidden></aside><aside id="ed" hidden></aside>
@@ -631,7 +634,10 @@ function arrange(l){
   if(v<28){if(!fresh)try{localStorage.setItem('narabing-mae',JSON.stringify(S))}catch(e){}
     remake()}
   if(v<29){if(S.snap===false)L().free=true;delete S.snap;if(S.demo&&S.members.some(m=>m.ki===S.top-1)&&!Object.keys(S.arch).length)lastYear()}
-  S.v=37;S.mb=S.mb||{};delete S.rot;for(const l of[...S.layouts,...Object.values(S.arch||{}).flat()]){delete l.rec;if(!l.duet)delete l.team}
+  /* 試作56：出身中学とメモを1つの欄に。中学はメモの1行目に入れる（まとめる直前のデータは narabing-mae38 に残す） */
+  if(S.members.some(m=>m.jh)&&!fresh)try{if(!localStorage.getItem('narabing-mae38'))localStorage.setItem('narabing-mae38',JSON.stringify(S))}catch(e){}
+  for(const m of S.members){const j=(m.jh||'').trim(),t=m.memo||'';if(j&&!t.split('\n').some(x=>x.trim()===j))m.memo=t?j+'\n'+t:j;delete m.jh}
+  S.v=38;S.mb=S.mb||{};delete S.rot;for(const l of[...S.layouts,...Object.values(S.arch||{}).flat()]){delete l.rec;if(!l.duet)delete l.team}
 }
 
 /* ---------- 画面の大きさと向き ---------- */
@@ -977,7 +983,7 @@ function readMemo(text,ki){let p='',q='';const rows=[],bad=[];
   return{rows,bad,ki}}
 const twin=z=>S.members.some(m=>m.ki===z.ki&&m.sei===z.sei&&m.mei===z.mei);
 function kakiAdd(){const go=BK.rows.filter(z=>named(z)&&z.p&&!twin(z));if(!go.length)return;
-  edit(()=>{for(const z of go)S.members.push({id:uid(),sei:z.sei,mei:z.mei,ys:z.ys,ym:z.ym,nick:'',call:'auto',name:'？',ki:z.ki,v:z.p[0],p:z.p,q:z.q,jh:'',memo:z.memo});rename();if(go.some(z=>z.ki<S.top))S.old=true;autoAll();BK={ki:BK.ki,rows:BK.rows.filter(z=>named(z)&&!go.includes(z)),bad:[],done:go.length};kakiSave();if(!BK.rows.length){panel=null;$('rosterP').scrollTop=0}})}
+  edit(()=>{for(const z of go)S.members.push({id:uid(),sei:z.sei,mei:z.mei,ys:z.ys,ym:z.ym,nick:'',call:'auto',name:'？',ki:z.ki,v:z.p[0],p:z.p,q:z.q,memo:z.memo});find='';rename();if(go.some(z=>z.ki<S.top))S.old=true;autoAll();BK={ki:BK.ki,rows:BK.rows.filter(z=>named(z)&&!go.includes(z)),bad:[],done:go.length};kakiSave();if(!BK.rows.length){panel=null;$('rosterP').scrollTop=0}})}
 function drawKaki(P){kakiOpen();const h=el('div','sth'),t=el('h3','','まとめて入力'),add=btn('ok','',()=>kakiAdd(),'on'),li=el('div','klist'),st=el('div','lab kst');h.append(t,add);P.append(h);
   const tell=()=>{const a=BK.rows.filter(named),n=a.filter(z=>z.p&&!twin(z)).length,no=a.filter(z=>!z.p).length,tw=a.filter(twin).length;add.lastChild.data=n+'人を名簿に入れる';add.disabled=!n||no>0;st.textContent=[no&&`声部がまだの人が${no}人います（右のS・A・T・Bを押してください）`,tw&&`もう名簿にいる人が${tw}人います（入れません）`].filter(Boolean).join('　');st.hidden=!st.textContent;kakiSave()};add.append('');
   /* メモを貼る */
@@ -1183,25 +1189,38 @@ const SORTS={ki:['期',(a,b)=>a.ki-b.ki],v:['4声',(a,b)=>'SATBX'.indexOf(a.v)-'
 const NEXT={ki:['v','p','n'],v:['ki','p','n'],q:['ki','n'],p:['ki','n'],n:['ki']};
 SORTS.n[1]=(a,b)=>((a.ys||a.sei)+' '+(a.ym||a.mei)).localeCompare((b.ys||b.sei)+' '+(b.ym||b.mei),'ja');
 const gyo=m=>{const c=(m.ys||m.sei||'？').normalize('NFD')[0].replace(/[ァ-ヶ]/g,x=>String.fromCharCode(x.charCodeAt(0)-96));if(!/[ぁ-ん]/.test(c))return 'よみが無い人';return 'あかさたなはまやらわ'[[...'かさたなはまやらわ'].filter(x=>c>=x).length]+'行'};
+/* さがす：ひらがな・カタカナ、全角・半角、大文字・小文字の違いは気にしない。空白で区切ると、全部に当てはまる人だけ */
+let find='';
+const flat=t=>{const s=[],at=[];let i=0;for(const c of(t||'').match(/[\s\S][ﾞﾟ\u3099\u309a]?/g)||[]){const n=c.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,x=>String.fromCharCode(x.charCodeAt(0)-96));for(let k=0;k<n.length;k++){s.push(n[k]);at.push([i,i+c.length])}i+=c.length}return{s:s.join(''),at}};
+const words=()=>flat(find).s.split(/\s+/).filter(Boolean),inW=(t,ws)=>{const s=flat(t).s;return ws.some(w=>s.includes(w))};
+const hitOf=(m,ws)=>{const a=[m.sei+m.mei,(m.ys||'')+(m.ym||''),m.name,m.call==='x'?m.nick:'',m.memo].map(t=>flat(t).s);return ws.every(w=>w===m.ki+'期'||a.some(t=>t.includes(w)))};
+/* 当たった所に黄色を付ける */
+const lit=(e,t,ws)=>{const f=flat(t),on=[];for(const w of ws)for(let i=f.s.indexOf(w);i>=0;i=f.s.indexOf(w,i+1))for(let k=f.at[i][0];k<f.at[i+w.length-1][1];k++)on[k]=1;for(let i=0;i<t.length;){let j=i+1;while(j<t.length&&!on[j]===!on[i])j++;e.append(on[i]?el('mark','',t.slice(i,j)):t.slice(i,j));i=j}return e};
+{const q=$('mq'),go=()=>{$('mx').hidden=!q.value;drawRoster();$('rosterP').scrollTop=0};
+  /* 変換の途中の「ぴあn」などは、最後の英字を抜いてさがす */
+  q.oninput=e=>{find=e.isComposing?q.value.replace(/([ぁ-んァ-ヶー])[a-zａ-ｚ]{1,2}$/i,'$1'):q.value;go()};q.addEventListener('compositionend',()=>{find=q.value;go()});
+  q.onkeydown=e=>{if(e.isComposing||e.keyCode===229)return;if(e.key==='Enter')q.blur();if(e.key==='Escape'&&q.value){e.stopPropagation();$('mx').onclick()}};$('mx').onclick=()=>{q.value=find='';go();q.focus()}}
 let salt=Math.random()*1e4;const resalt=()=>salt=Math.random()*1e4;
 function drawRoster(){
-  const bar=$('sort'),past1=S.top<maxY(),ms=S.members.filter(m=>past1?!gone(m):S.old||m.ki>=S.top),key=S.sort[0],now=S.members.filter(m=>!gone(m)&&!m.off).length,cnt=a=>a.filter(m=>!m.off).length;bar.replaceChildren();
+  const bar=$('sort'),mf=$('mf'),ws=words(),past1=S.top<maxY();let ms=S.members.filter(m=>past1?!gone(m):S.old||m.ki>=S.top);const key=S.sort[0],now=S.members.filter(m=>!gone(m)&&!m.off).length,cnt=a=>ws.length?a.length:a.filter(m=>!m.off).length;for(const e of[...bar.children])if(e!==mf)e.remove();if(!find&&$('mq').value){$('mq').value='';$('mx').hidden=true}
   const tabs=el('span','seg');tabs.id='rk';for(const k in SORTS){const b=el('button',k===key?'on':'');b.innerHTML=k==='ki'?svg('year'):k==='n'?`<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="${U}"/><text x="16" y="23" text-anchor="middle" font-size="19" font-weight="700" fill="#111">あ</text></svg>`:pie(+SORTS[k][0][0]);b.append(SORTS[k][0]);b.onclick=()=>{S.sort=[k];resalt();save();draw();$('rosterP').scrollTop=0};tabs.append(b)}
-  bar.append(tabs);const opt=el('span','ropt'),kis=[...new Set(ms.map(m=>m.ki))].sort((a,b)=>S.desc?b-a:a-b);
+  mf.before(tabs);const opt=el('span','ropt'),kis=[...new Set(ms.map(m=>m.ki))].sort((a,b)=>S.desc?b-a:a-b);
   if(key!=='n'&&kis.length>1){const b=el('button');b.id='kiord';b.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true">${ln('M10 26V6M4.500 11.500 10 6l5.500 5.500M22 6v20M16.500 20.500 22 26l5.500-5.500',U,3.200)}</svg>`;const t=el('span');kis.forEach((k,i)=>{if(kis.length>4&&i>2&&i<kis.length-1){if(i===3)t.append('…');return}if(i&&!(kis.length>4&&i===kis.length-1))t.append('・');t.append(el(i?'span':'b','',k))});b.append(t,'期');b.setAttribute('aria-label','期の順を逆にする');b.onclick=()=>{S.desc=!S.desc;resalt();save();draw()};opt.append(b)}
-  if(!past1){const b=el('button','sw'+(S.old?' on':''));b.innerHTML='<i></i>';b.append('卒業生');b.setAttribute('role','switch');b.setAttribute('aria-checked',!!S.old);b.onclick=()=>{S.old=!S.old;resalt();save();draw()};opt.append(b)}
-  const tot=el('b','',now+'人');tot.id='total';opt.append(tot);bar.append(opt);{const b=btn('many','まとめて入力',()=>open(S.demo?'start':'bulk'));b.id='bulkB';opt.insertBefore(b,tot)}
-  $('note').hidden=!sampleOn();{const n=$('note'),b=btn('trash','見本を片づける',()=>open('start'));n.replaceChildren(S.demo?'今入っているのは架空の名前です。':'見本の曲が残っています。',b)}const box=$('list'),jp=$('jump'),y=$('rosterP').scrollTop;box.replaceChildren();jp.replaceChildren();const ks=[key,...NEXT[key]];
+  if(!past1){const b=el('button','sw'+(S.old?' on':''));b.innerHTML='<i></i>';b.append('卒業生');b.setAttribute('role','switch');b.setAttribute('aria-checked',!!S.old);b.disabled=!!ws.length;b.onclick=()=>{S.old=!S.old;resalt();save();draw()};opt.append(b)}
+  if(ws.length)ms=S.members.filter(m=>hitOf(m,ws));const tot=el('b','',(ws.length?ms.length:now)+'人');tot.id='total';mf.before(opt);bar.append(tot);{const b=btn('many','まとめて入力',()=>open(S.demo?'start':'bulk'));b.id='bulkB';opt.append(b)}
+  $('note').hidden=!sampleOn();{const n=$('note'),b=btn('trash','見本を片づける',()=>open('start'));n.replaceChildren(S.demo?'今入っているのは架空の名前です。':'見本の曲が残っています。',b)}const box=$('list'),jp=$('jump'),y=$('rosterP').scrollTop;box.replaceChildren();jp.replaceChildren();jp.hidden=!!ws.length;const ks=[key,...NEXT[key]];
   ms.sort((a,b)=>{for(const k of ks){const d=SORTS[k][1](a,b);if(d)return k==='ki'&&S.desc?-d:d}return 0});
   const gv=m=>key==='ki'?kiName(m.ki):key==='v'?NAME[m.v]:key==='q'?NAME[homeOf(m,6)]:key==='p'?lab(m.p,8):gyo(m),gs=new Map();for(const m of ms){const g=gv(m);if(!gs.has(g))gs.set(g,[]);gs.get(g).push(m)}
   for(const[g,a]of gs){const d=el('section','grp'),h=el('h3'),m0=a[0],c=key==='v'?m0.v:key==='q'?homeOf(m0,6):key==='p'?m0.p:null;if(c)h.style.setProperty('--c',bgOf(c));h.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true">${mug(16,16,14.5,'#fff',Math.floor(salt*([...g].reduce((a,c)=>a*31+c.charCodeAt(0),7)%997))%7500)}</svg>`;h.append(key==='p'?labN(m0.p,8):g,el('span','',cnt(a)+'人'));d.append(h);
     {const b=el('button','');b.style.setProperty('--c',c?bgOf(c):'#5cc9ff');b.append(key==='ki'?m0.ki+'期':key==='p'?labN(m0.p,8):g,el('small','',cnt(a)));b.onclick=()=>$('rosterP').scrollTop=d.offsetTop-jp.offsetHeight-4;jp.append(b)}
     let last=null;const sub=m=>key==='ki'?m.v:key==='n'?null:m.ki;
     for(const m of a){const z=sub(m);if(z!==last&&z!=null){const q=el('div','sub'),n=cnt(a.filter(x=>sub(x)===z));if(key==='ki'){const i=el('i');i.style.background=bgOf(z);q.append(i,NAME[z])}else q.append(kiName(z));q.append(el('span','',n));d.append(q);last=z}
-      const r=el('button','row'+(m.off?' off':'')+(edId===m.id?' on':''));r.innerHTML=mugOf(m,key==='v'?COL[m.v]:key==='q'?COL[homeOf(m,6)]:0);const nm=el('span','nm',m.sei+(m.mei?' '+m.mei:''));if(m.mei&&m.name!==m.sei)nm.append(el('small','call','「'+m.name+'」'));r.append(nm);if(key==='n')r.append(el('span','ki',m.ki+'期'));
+      const r=el('button','row'+(m.off?' off':'')+(edId===m.id?' on':''));r.innerHTML=mugOf(m,key==='v'?COL[m.v]:key==='q'?COL[homeOf(m,6)]:0);const nm=lit(el('span','nm'),m.sei+(m.mei?' '+m.mei:''),ws);if(m.mei&&m.name!==m.sei)nm.append(lit(el('small','call'),'「'+m.name+'」',ws));r.append(nm);
+      /* さがした時だけ、当たった よみ・メモの文 を名前の下に出す */
+      if(ws.length){r.classList.add('hit');const yo=[m.ys,m.ym].filter(Boolean).join(' '),na=[m.sei+m.mei,m.name].map(t=>flat(t).s);if(inW(yo,ws.filter(w=>!na.some(t=>t.includes(w)))))nm.append(lit(el('small'),yo,ws));const t=((m.memo||'').match(/[^。\n]+。?/g)||[]).filter(x=>inW(x,ws)).map(x=>x.trim()).join('　');if(t)nm.append(lit(el('small'),t,ws))}if(key==='n')r.append(el('span','ki',m.ki+'期'));
       for(const[k,p]of[[4,m.v],[6,baseOf(m,6)],[8,baseOf(m,8)]]){if(key==='q'||key==='p'||k===4&&key==='ki')continue;const i=el('i');i.append(labN(p,k));i.style.setProperty('--c',bgOf(p));r.append(i)}
       r.onclick=()=>{edId=edId===m.id?null:m.id;panel=null;draw()};d.append(r)}box.append(d)}
-  if(!ms.length)box.append(el('div','lab kempty',S.members.length?'この年度の部員は、まだいません':'名簿は空です。上の［まとめて入力］から入れてください'));
+  if(!ms.length)box.append(el('div','lab kempty',ws.length?`「${find.trim()}」が入っている人は、いません`:S.members.length?'この年度の部員は、まだいません':'名簿は空です。上の［まとめて入力］から入れてください'));
   $('rosterP').scrollTop=y;drawEd();
 }
 /* ---------- 顔を作る ----------
@@ -1224,19 +1243,18 @@ function drawEd(){if(still&&edId){const c=$('callas'),m=mem(edId);if(c&&m)c.text
   const cs=el('span','seg');for(const[k,t]of[['auto','自動'],['s','名字'],['m','名前'],['x','あだ名']]){const b=btn('',t,()=>edit(()=>{const z=mem(m.id);z.call=k;if(k==='x'&&!z.nick)z.nick=z.name}),m.call===k?'on':'');cs.append(b)}f(el('span','lab','呼び方'),cs);if(m.call==='x')f(el('span','lab','あだ名'),inp('nick','あだ名'));{const c=el('b','','「'+m.name+'」');c.id='callas';f(el('span','lab','並びでは'),c)}
   const mi=btn('','−',()=>edit(()=>mem(m.id).ki--)),pl=btn('','＋',()=>edit(()=>mem(m.id).ki++)),st=el('span','st');mi.setAttribute('aria-label','期を減らす');pl.setAttribute('aria-label','期を増やす');const b=el('b','',kiName(m.ki));st.append(mi,b,pl);f(el('span','lab','期'),st);
   for(const[k,ps,fn]of[[4,P4,(z,p)=>{z.v=p;z.p=p+(z.p[1]||'1');z.q=''}],[6,P6,(z,p)=>z.q=p],[8,P8,(z,p)=>{const q=baseOf(z,6);z.p=p;if(p[0]!==z.v)z.q=z.q||q}]]){const d=el('div','g4'+(k===6?' g6':''));for(const p of ps){const t=el('button','p1'+(p===baseOf(m,k)?' on':''));t.append(labN(p,k));t.style.setProperty('--c',COL[p]);t.setAttribute('aria-label',labA(p));t.onclick=()=>edit(()=>fn(mem(m.id),p));d.append(t)}{const q=f(el('span','lab',k+'声'),d);q.classList.add('pv')}}
-  /* 出身中学とメモは、名前を選んだ時だけ出る */
-  {const i=inp('jh','中学校の名前');i.maxLength=30;const dl=el('datalist');dl.id='jhs';for(const v of new Set(S.members.map(z=>z.jh).filter(Boolean))){const o=el('option');o.value=v;dl.append(o)}i.setAttribute('list','jhs');f(el('span','lab','出身中学'),i);E.append(dl)}
-  {const t=el('textarea');t.value=m.memo||'';t.maxLength=500;t.rows=3;t.placeholder='なんでも';t.setAttribute('aria-label','メモ');t.onchange=()=>quiet(()=>{const z=mem(m.id);if(z)z.memo=t.value.trim()});f(el('span','lab','メモ'),t).classList.add('pv')}
+  /* メモは、名前を選んだ時と、さがした時だけ出る */
+  {const t=el('textarea');t.value=m.memo||'';t.maxLength=1000;t.rows=4;t.placeholder='出身中学や特技など、なんでも';t.setAttribute('aria-label','メモ');t.onchange=()=>quiet(()=>{const z=mem(m.id);if(z)z.memo=t.value.trim()});f(el('span','lab','メモ'),t).classList.add('pv')}
   const gy=btn('rest','お休み',()=>edit(()=>{const z=mem(m.id);setOff(z,z.off?'':'rest')}),m.off?'on':'');gy.setAttribute('aria-pressed',!!m.off);
   const w=btn('trash','名簿から削除',()=>{if(!w._s){w._s=1;w.lastChild.data='本当に削除??';return}edId=null;edit(()=>{for(const l of allL()){delete l.at[m.id];if(l.rest)delete l.rest[m.id];l.out=l.out.filter(z=>z!==m.id);for(const q in l.role)if(l.role[q]===m.id)l.role[q]=null}S.members=S.members.filter(z=>z.id!==m.id)})});const rt=()=>{const q=el('div','rt');q.append(gy,w);f(el('span','lab'),q)};if(m.nw){const n=btn('addp','続けてもう1人',()=>{document.activeElement?.blur();const z=mem(m.id);addOne(z)},'on');n.style.flex='1';f(n);rt()}else rt();
   {const d=el('div','okb');d.append(btn('ok','決定',()=>$('veil').onclick(),'on'));E.append(d)}E.scrollTop=y;
 }
 /* 足す：空の人を1人作って、編集の小窓を開く。名前が無いまま閉じたら、無かったことにする */
 const sweep=()=>{const e=S.members.filter(m=>m.nw&&!m.sei&&!m.mei&&!m.nick),n=S.members.some(m=>m.nw);if(e.length)S.members=S.members.filter(m=>!e.includes(m));for(const m of S.members)delete m.nw;if(n){rename();save()}};
-function addOne(z){sweep();const v=z?z.v:'S',n={id:uid(),sei:'',mei:'',ys:'',ym:'',nick:'',call:'auto',name:'？',ki:z?z.ki:S.top+2,v,p:z?z.p:'S1',q:z?z.q:'',jh:'',memo:'',nw:1};panel=null;edit(()=>S.members.push(n));edId=n.id;draw();$('ed').scrollTop=0;$('ed').querySelector('input')?.focus()}
+function addOne(z){sweep();const v=z?z.v:'S',n={id:uid(),sei:'',mei:'',ys:'',ym:'',nick:'',call:'auto',name:'？',ki:z?z.ki:S.top+2,v,p:z?z.p:'S1',q:z?z.q:'',memo:'',nw:1};panel=null;find='';edit(()=>S.members.push(n));edId=n.id;draw();$('ed').scrollTop=0;$('ed').querySelector('input')?.focus()}
 
 /* ---------- 上と左のボタン ---------- */
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(tab==='stage'&&b.dataset.t==='stage'&&mbOn){mbOn=false;mpop=null;panel=null;return draw()}if(tab!==b.dataset.t){mpop=null;tab=b.dataset.t;resalt();panel=null;sel=null;tpop=null;draw()}});
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(tab==='stage'&&b.dataset.t==='stage'&&mbOn){mbOn=false;mpop=null;panel=null;return draw()}if(tab!==b.dataset.t){find='';mpop=null;tab=b.dataset.t;resalt();panel=null;sel=null;tpop=null;draw()}});
 const go=d=>{mpop=null;S.cur=Math.max(0,Math.min(S.layouts.length-1,S.cur+d));sel=null;tpop=null;save();draw()};$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('crew').onclick=()=>open('off');
 const bseed=()=>{const c=[...P8];for(let i=7;i;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c.slice(0,5).map(p=>[p,Math.floor(Math.random()*7500)])};let bs=bseed();
 const brand=()=>$('brand').innerHTML=`<svg viewBox="0 0 74 40" aria-hidden="true">${[[24.700,11,10],[49.300,11,10],[12.400,27.500,12],[37,27.500,12],[61.600,27.500,12]].map(([x,y,r],i)=>mug(x,y,r,COL[bs[i][0]],bs[i][1])).join('')}</svg><span>府中西高校<b><i>合</i><i>唱</i><i>部</i></b></span>`;
