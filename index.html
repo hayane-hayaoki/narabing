@@ -457,7 +457,7 @@ function setHall(l,h){const D=l.dai,old=D.steps,st=(b,k,z,n=1)=>({b,k,h:z,n});D.
   else if(h==='seri'){D.floor=0;D.steps=seriSteps()}
   else if(old.some(x=>isSeri(x)||isOwn(x)||isBig(x)))D.steps=newDai(3,h?6:5).steps;
   /* ピアノは、Nコンの時は下手（しもて）の端 */
-  if(!l.fx.p&&(h==='ncon'||h==='ncon2'))l.fx.p=[-8.5];
+  if(!l.fx.p&&(h==='ncon'||h==='ncon2'))l.fx.p=[+(-8.5*l.ppk/3).toFixed(3)];
   l.n=h==='asa'?3:daiRows(l)}
 /* 板：6尺（1間）の辺を横にして並べる。d は奥行き、w は横幅(cm) */
 const KEN=181.8,BD={'2x6':{t:'2×6',d:60},'3x6':{t:'3×6',d:90},'4x6':{t:'4×6',d:120},'6x6':{t:'6×6',d:180},s1:{t:'せり1',d:120},s2:{t:'せり2',d:150},s3:{t:'せり3',d:200},m1:{t:'音楽室',d:50,w:165},n1:{t:'Nコン',d:60,w:180},n2:{t:'Nコン',d:90,w:180},a4:{t:'大きい台',d:182,w:326}};
@@ -628,18 +628,21 @@ const rect=n=>{const r=n.getBoundingClientRect();return{left:r.left,top:r.top}};
 function geom(at=L().at,extra=0,box=null){
   const l=L(),D=l.dai,W=box?box.W:$('stage').clientWidth,H=box?box.H:$('stage').clientHeight,small=!box&&(app.classList.contains('small')||H<300),nar=!box&&app.classList.contains('nar'),foot=small?7:14,padL=nar?36:46,padR=nar?41:40,top=22;let sz;
   const q=Object.values(at),on=D.on,F=0,X=fanOf(l),{C,cos,sin,c2,s2}=X,wall=D.hall==='room'?630/PC(l):0,fl=D.floor;
-  const r0=-2,r1=Math.max(box?Math.max(0,(on?daiRows(l):0)-1):lastRow(l),...q.map(z=>Math.round(z[0]))),fc=Math.abs(fxX('c',l))+.6,fp=l.fx.hide?0:Math.max(Math.abs(fxX('p',l)),l.role.t?Math.abs(fxX('t',l)):0)+.6,fx=[fc,fp],R=r1-r0+1,sp1=r1>=daiRows(l)?1:0,rs=S.view==='s'?0:sp1, /* 予備の列には段のふちが無いので、その分うすくする */
-    st=D.stair==='side'?1:0;
-  let ext=Math.max(3,...fx,...q.map(z=>Math.abs(z[1])+.5))+extra/2;if(real(l))for(const z of D.steps)ext=Math.max(ext,halfOf(l,z)+st);else if(on)ext+=.2;ext=Math.max(ext,wall);
+  const r0=-2,r1=Math.max(box?Math.max(0,(on?daiRows(l):0)-1):lastRow(l),...q.map(z=>Math.round(z[0]))),fc=Math.abs(fxX('c',l))+.6*l.ppk/3,fp=l.fx.hide?0:Math.max(Math.abs(fxX('p',l)),l.role.t?Math.abs(fxX('t',l)):0)+.6*l.ppk/3,fx=[fc,fp],R=r1-r0+1,sp1=r1>=daiRows(l)?1:0,rs=S.view==='s'?0:sp1, /* 予備の列には段のふちが無いので、その分うすくする */
+    k3=3/l.ppk, /* 足6本(3人)を1とした、1人分の幅。段・階段・目盛りは k3 が変わっても画面で動かさない。大きさが変わるのは丸だけ */
+    st=D.stair==='side'?1/k3:0;
+  let ext=Math.max(3/k3,...fx,...q.map(z=>Math.abs(z[1])+.5))+extra/2;if(real(l))for(const z of D.steps)ext=Math.max(ext,halfOf(l,z)+st);else if(on)ext+=.2/k3;ext=Math.max(ext,wall);
   /* U：折れた先の長さ。長方形の奥行きは、画面での段の高さに合わせる */
   const bent=X.on&&ext>C;let U=0;if(bent){U=Math.max(0,...fx.map(z=>z-C),...q.map(z=>Math.abs(z[1])+.5-C-X.gm(z[0])))+extra/2;if(real(l))for(const z of D.steps)U=Math.max(U,halfOf(l,z)-C+st);else U+=.2;ext=C+U}
   /* 扇形の横はば：段の端と、立っている人の端の、広い方。階段は端の余白にはみ出してよい */
   const bw=()=>{let m=Math.max(fc,fp);const dn=daiRows(l),e=q=>wd(q-fl);if(real(l)){let z=fl;for(const p of D.steps){z+=p.n;m=Math.max(m,C+e(z)*c2+(halfOf(l,p)-C+st*.45)*cos)}}else m=Math.max(m,C+e(dn)*c2+3*cos);
     for(const z of q){const o=Math.abs(z[1])-C,h=X.gm(z[0]),g=z[0]-fl<-.4?0:wd(z[0]-fl+.6);m=Math.max(m,.5+(o<=0?o+C:o<h?C+o/h*g*c2:C+g*c2+(o-h+Math.max(0,.9*h-g))*cos))}return m};
-  const U0=bent?Math.max(0,fc-C):0,U1=bent?Math.max(0,fp-C,...q.filter(z=>z[0]<0).map(z=>Math.abs(z[1])+.5-C)):0;const shape=S.shape||(nar?'tall':'round'),avail=H-foot-top;let ra=1.5,wc=104,w,slot,drop=0,tw,th,v=false,room,pitch=0;const wd=q=>bent?2*Math.max(0,q)*ra*s2:0;
-  for(let i=0;i<16;i++){w=Math.min((W-padL-padR)/2/Math.max(wall,bent?bw():ext),wc);drop=Math.max(0,U*sin*w-2*(pitch-F),U1*sin*w-pitch+F,U0*sin*w);slot=(avail-drop+F*(2+rs))/(R+.1);room=Math.max(12,slot-F-3);if(bent&&room<w*.7)wc=w*.93;
-    if(shape==='tall'){tw=w;th=Math.min(w*(nar?bent?2:2.5:bent?2.2:1.95),84,room);if(th<w)tw=th;v=th>w*1.25}else{w=Math.min(w,Math.max(room,22));tw=th=Math.min(w,room)}
-    pitch=Math.min(slot,th*(small?1.12:shape==='tall'?1.4:box?1.9:1.62)+(bent?0:small?9:18)+3);if(bent)pitch=Math.min(pitch,Math.max(th+F+3,w*(X.gm(fl)?2.3:1.5)));ra=(ra+pitch/w)/2}
+  const U0=bent?Math.max(0,fc-C):0,U1=bent?Math.max(0,fp-C,...q.filter(z=>z[0]<0).map(z=>Math.abs(z[1])+.5-C)):0;const shape=S.shape||(nar?'tall':'round'),avail=H-foot-top;let ra=1.5,wc=104,w,slot,drop=0,w1,tw,th,v=false,room,pitch=0;const wd=q=>bent?2*Math.max(0,q)*ra*s2:0;
+  for(let i=0;i<16;i++){w=Math.min((W-padL-padR)/2/Math.max(wall,bent?bw():ext),wc*k3);w1=w/k3;drop=Math.max(0,U*sin*w-2*(pitch-F),U1*sin*w-pitch+F,U0*sin*w);slot=(avail-drop+F*(2+rs))/(R+.1);room=Math.max(12,slot-F-3);if(bent&&room<w1*.7)wc=w1*.93;
+    if(shape==='tall'){tw=w1;th=Math.min(w1*(nar?bent?2:2.5:bent?2.2:1.95),84,room);if(th<w1)tw=th;v=th>w1*1.25}else{w1=Math.min(w1,Math.max(room,22));w=w1*k3;tw=th=Math.min(w1,room)}
+    pitch=Math.min(slot,th*(small?1.12:shape==='tall'?1.4:box?1.9:1.62)+(bent?0:small?9:18)+3);if(bent)pitch=Math.min(pitch,Math.max(th+F+3,w1*(X.gm(fl)?2.3:1.5)));ra=(ra+pitch/w)/2}
+  /* 段の大きさが決まってから、丸だけを1人分の幅に合わせる */
+  if(k3!==1){const h=Math.min(room,pitch-4);if(shape==='tall'){tw=w;th=Math.max(Math.min(th,h),Math.min(w,h));if(th<w)tw=th;v=th>tw*1.25}else tw=th=Math.min(w,h)}
   drop=Math.max(0,U*sin*w-2*(pitch-F),U1*sin*w-pitch+F,U0*sin*w);ra=pitch/w;const flip=S.view==='s',rest=(avail-drop-pitch*R+F*(2+rs))/2,f=flip?-1:1,y0=flip?foot+rest+drop+pitch/2-2*F:H-foot-rest-drop-pitch/2+2*F;
   const ge=q=>wd(q-fl),gm=q=>q-fl<-.4?0:wd(q-fl+.5+F/2/pitch);sz=v?Math.max(tw,20):th;
   const sh=r=>rs&&r>r1-1?F*Math.min(1,r-r1+1):r<-1?-F*Math.min(1,-1-r):0,k0=F/pitch,un=u=>u<-1?(u+k0)/(1-k0):rs&&u>r1-1?(u-k0*(r1-1))/(1-k0):u,y=r=>y0-f*((r-r0)*pitch-sh(r)),yb=r=>y0-f*(r-r0)*pitch,cx=(padL+W-padR)/2;
@@ -650,7 +653,7 @@ function geom(at=L().at,extra=0,box=null){
   /* 記録してある場所(実寸)を、画面の折れ線の上の場所に直す */
   const scr=(r,s)=>{const a=Math.abs(s),o=a-C,h=X.gm(r),g=Math.max(gm(r),.9*h);return o<=0?s:Math.sign(s)*(C+(o<h?o/h*g:g+o-h))};
   const dy=flip?0:-F/2,dq=q=>flip?F/2*(q<0?Math.min(1,-q):sp1&&on&&q>r1-1?Math.min(1,q-r1+1):0):dy;
-  return{X,img:!!box,padL,padR,drop,yb,rs,W,H,sz,nar,w,tw,th,v,pitch,flip,foot,small,F,ext,top,R,r0,r1,C,X,wall,cx,at:at2,ge,gm,inv,y,dy,xy:z=>at2(scr(...z),y(z[0])+dq(z[0]),gm(z[0]))}
+  return{X,u:1/k3,img:!!box,padL,padR,drop,yb,rs,W,H,sz,nar,w,tw,th,v,pitch,flip,foot,small,F,ext,top,R,r0,r1,C,X,wall,cx,at:at2,ge,gm,inv,y,dy,xy:z=>at2(scr(...z),y(z[0])+dq(z[0]),gm(z[0]))}
 }
 const toks=new Map();
 /* 担当の声部ごとに、同じ声部の人が近くのどちら側にいるかを調べ、その向きに色を置く */
@@ -682,8 +685,8 @@ function drawBack(at,G){
     {const F1=row(f,g1),B1=row(B,g2),nx=l.dai.steps[i+1],same=nx&&(!real(l)||Math.abs(halfOf(l,nx)-K)<.01);line+=pl([B1[0],...F1,B1[B1.length-1]]);if(!same)line+=pl(B1)}
     /* 階段：横(side)は段の外、前(front)は1つ手前の列の上 */
     const sd=real(l)&&D0.stair,lb=(z,t)=>{ov+=`<text x="${z[0]}" y="${z[1]}" dy=".36em" text-anchor="middle" fill="var(--ink)" font-size="${G.small?8:11}">${t}</text>`};
-    if(sd==='side')for(const d of[-1,1]){const q=(e,y,g)=>G.at(d*(K+g+e),y,g);for(let j=0;j<2;j++){const a=.05+j*.45,b=.45+j*.45;s+=`<polygon points="${P([q(a,f+up*G.F*.3,g1),q(b,f+up*G.F*.3,g1),q(b,(f+bk*2)/3,(g1+g2*2)/3),q(a,(f+bk*2)/3,(g1+g2*2)/3)])}" fill="var(--stair)" opacity="${1-j*.3}"/>`}}
-    if(sd==='front')for(const d of[-1,1]){const w=100/PC(l),x0=K-w-.3,h=Math.min(G.pitch*.3,26),a=G.at(d*x0,f),b=G.at(d*(x0+w),f);s+=`<rect x="${Math.min(a[0],b[0])}" y="${G.flip?a[1]-h:a[1]}" width="${Math.abs(a[0]-b[0])}" height="${h}" rx="3" fill="var(--stair)"/>`;ov+='';if(i===0)lb([(a[0]+b[0])/2,a[1]-up*h/2],'階段')}
+    if(sd==='side')for(const d of[-1,1]){const q=(e,y,g)=>G.at(d*(K+g+e),y,g);for(let j=0;j<2;j++){const a=(.05+j*.45)*G.u,b=(.45+j*.45)*G.u;s+=`<polygon points="${P([q(a,f+up*G.F*.3,g1),q(b,f+up*G.F*.3,g1),q(b,(f+bk*2)/3,(g1+g2*2)/3),q(a,(f+bk*2)/3,(g1+g2*2)/3)])}" fill="var(--stair)" opacity="${1-j*.3}"/>`}}
+    if(sd==='front')for(const d of[-1,1]){const w=100/PC(l),x0=K-w-.3*G.u,h=Math.min(G.pitch*.3,26),a=G.at(d*x0,f),b=G.at(d*(x0+w),f);s+=`<rect x="${Math.min(a[0],b[0])}" y="${G.flip?a[1]-h:a[1]}" width="${Math.abs(a[0]-b[0])}" height="${h}" rx="3" fill="var(--stair)"/>`;ov+='';if(i===0)lb([(a[0]+b[0])/2,a[1]-up*h/2],'階段')}
     if(S.seam!==false)for(const x of seamsOf(l,r)){const a=Math.abs(x),d=Math.sign(x),two=bend&&Math.abs(a-G.C)<.01;
       for(const e of two&&g2?[0,1]:[bend&&a>G.C+.01?1:0]){const q=g=>two||e?(two?d*(G.C+(e?g:0)):d*(a+g)):x,u=G.at(q(g1),f,g1),v=G.at(q(g2),bk,g2);
         /* 割れ目は人の下。割れ目をはさんで2人が立つ所だけ、間に線が見えるよう人の上に引く */
@@ -1021,7 +1024,7 @@ function drawPanel(){if(still&&(panel||edId))return;
         if(!seri){if(!own&&!big)f('板（尺）',sg(same('b'),bds,v=>all(setB(v))));
         }
         f('階段',sg(D.stair||'',[['','なし'],['side','横'],['front','前']],v=>edit(()=>D.stair=v)));
-        f('混み具合',sg(l.ppk,[2,2.5,3,3.5,4].map(z=>[z,z*2+'本']),v=>edit(()=>l.ppk=v)));f(`${own?'1個':'1間'}に足が何本か：`,el('b','',{4:'ぎゅうぎゅう',3.5:'ぎゅっと',3:'ふつう',2.5:'ゆったり',2:'ひろびろ'}[l.ppk]),`1人の幅 約${Math.round(PC(l))}cm`).classList.remove('kv');
+        f('混み具合',sg(l.ppk,[2,2.5,3,3.5,4].map(z=>[z,z*2+'本']),v=>edit(()=>{const q=v/l.ppk;for(const c of['c','p'])if(l.fx[c]||c==='p')l.fx[c]=[+(fxX(c,l)*q).toFixed(3),...(l.fx[c]||[]).slice(1)];l.ppk=v})));f(`${own?'1個':'1間'}に足が何本か：`,el('b','',{4:'ぎゅうぎゅう',3.5:'ぎゅっと',3:'ふつう',2.5:'ゆったり',2:'ひろびろ'}[l.ppk]),`1人の幅 約${Math.round(PC(l))}cm`).classList.remove('kv');
       }
       if(D.real)D.steps.forEach((x,i)=>{const b=fold('d'+i,i+1+'段目'),h=b.firstChild;h.append(el('span','lab',`幅${(x.k*(BD[x.b].w||KEN)/100).toFixed(1)}m　${capOf(l,D.floor+D.steps.slice(0,i).reduce((a,z)=>a+z.n,0))*x.n}人まで`));P.append(b);
         const g=(t,c)=>{const d=el('div','f kv');d.append(el('span','lab',t),c);b.append(d)};
